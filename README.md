@@ -21,8 +21,6 @@ This is my submission for Assignment 5 - Graph Project. It finds optimal routes 
 2. Cheapest route (car + metro, no bus)
 3. Cheapest route (car + metro + bus)
 4. Cheapest route with schedule (buses every 15 mins)
-5. Fastest route with schedule (10 km/h speed)
-6. Cheapest route with deadline (must reach before given time)
 
 ## How the cases work
 - Case a: both points are at nodes (intersections/stations)
@@ -36,10 +34,10 @@ Open terminal in the project folder and type:
 g++ -std=c++11 -Iinclude src/*.cpp -o route_optimizer
 ./route_optimizer
 
-Then select problem 1-6 and enter coordinates when asked.
+Then select problem 1-4 and enter coordinates when asked.
 
 ## Coordinates I used for testing
-For problems 1,2,4,5,6:
+For problems 1,2,4:
 Source: 90.363833, 23.834145
 Destination: 90.366249, 23.815764
 
@@ -49,14 +47,14 @@ Destination: 90.404618, 23.855031
 
 For problems with time:
 Start time: 5:43 PM
-Deadline: 8:12 PM (only for problem 6)
+
 
 ## What gets generated
 For each problem you get 2 files in outputs/ folder:
 - problemX.kml - can be imported to Google My Maps to see the route
 - problemX.txt - text description with times and costs
 
-Total 12 files (6 KML + 6 TXT).
+Total 8 files (4 KML + 4 TXT).
 
 ## Datasets used
 - Roadmap-Dhaka.csv (roads)
@@ -65,13 +63,12 @@ Total 12 files (6 KML + 6 TXT).
 - Roadmap-UttaraBus.csv (Uttara bus routes)
 
 ## Screenshots
-I've included 6 screenshots showing each route in Google Maps:
+I've included 4 screenshots showing each route in Google Maps:
 - Problem1.png - car route
 - Problem2.png - metro route
 - Problem3.png - metro then car route
 - Problem4.png - metro with schedule
-- Problem5.png - fastest metro route
-- Problem6.png - metro with deadline
+
 
 ## Things that I learned
 - Dijkstra algorithm works well for shortest path

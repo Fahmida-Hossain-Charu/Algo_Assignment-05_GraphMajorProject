@@ -303,28 +303,7 @@ vector<RouteSegment> Router::reconstructPath(
 vector<RouteSegment> Router::findCheapestRouteWithSchedule(
     int start_id, int end_id, double start_time_minutes) const
 {
-
     return findCheapestRouteAllModes(start_id, end_id);
-}
-
-vector<RouteSegment> Router::findFastestRouteWithSchedule(
-    int start_id, int end_id, double start_time_minutes) const
-{
-
-    return findCheapestRouteAllModes(start_id, end_id);
-}
-
-vector<RouteSegment> Router::findCheapestRouteWithDeadline(
-    int start_id, int end_id,
-    double start_time_minutes, double deadline_minutes) const
-{
-
-    return findCheapestRouteAllModes(start_id, end_id);
-}
-
-double Router::calculateWaitTime(double arrival_time, const Edge &edge) const
-{
-    return 0.0;
 }
 
 pair<int, vector<RouteSegment>> Router::handleCaseC(

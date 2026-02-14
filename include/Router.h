@@ -45,14 +45,9 @@ class Router
 {
 private:
     const RoadNetwork &network;
-    double calculateWaitTime(double arrival_time, const Edge &edge) const;
-    bool isOperating(double time_minutes, const Edge &edge) const;
     std::vector<RouteSegment> reconstructPath(
         int start_id, int end_id,
         const std::unordered_map<int, DijkstraState> &best_states) const;
-    std::vector<RouteSegment> reconstructTimePath(
-        int start_id, int end_id,
-        const std::unordered_map<int, TimeState> &best_states) const;
 
 public:
     Router(const RoadNetwork &net) : network(net) {}
@@ -61,11 +56,6 @@ public:
     std::vector<RouteSegment> findCheapestRouteAllModes(int start_id, int end_id) const;
     std::vector<RouteSegment> findCheapestRouteWithSchedule(
         int start_id, int end_id, double start_time_minutes) const;
-    std::vector<RouteSegment> findFastestRouteWithSchedule(
-        int start_id, int end_id, double start_time_minutes) const;
-    std::vector<RouteSegment> findCheapestRouteWithDeadline(
-        int start_id, int end_id,
-        double start_time_minutes, double deadline_minutes) const;
     std::pair<int, double> findClosestPointOnRoad(
         const Coord &coord, TransportMode mode = TransportMode::CAR) const;
     std::pair<int, std::vector<RouteSegment>> handleCaseC(

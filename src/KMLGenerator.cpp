@@ -21,12 +21,11 @@ bool KMLGenerator::generateKML(const vector<RouteSegment> &route,
 
     if (route.size() > 0)
     {
-        // Debug - shows what values we have
+        
         cout << "KML Debug - First point: lon=" << route[0].start.lon
              << " lat=" << route[0].start.lat << endl;
 
-        // FIXED: Swap the order because your data has lat/lon swapped
-        // KML wants lon,lat but your data has lat in lon field
+      
         file << route[0].start.lat << "," << route[0].start.lon << ",0\n";
 
         for (const auto &segment : route)

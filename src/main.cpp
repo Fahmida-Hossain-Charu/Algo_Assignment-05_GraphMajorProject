@@ -23,7 +23,7 @@ int main()
 
     while (true)
     {
-        cout << "\nEnter problem number (1-6, 0 to exit): ";
+        cout << "\nEnter problem number (1-4, 0 to exit): ";
         int problem;
         cin >> problem;
 
@@ -33,7 +33,7 @@ int main()
             break;
         }
 
-        if (problem < 1 || problem > 6)
+        if (problem < 1 || problem > 4)
         {
             cout << "Invalid problem number!" << endl;
             continue;
@@ -60,21 +60,6 @@ int main()
             if (ampm == "AM" && h == 12)
                 h = 0;
             start_time = h * 60 + m;
-        }
-
-        if (problem == 6)
-        {
-            int h, m;
-            char colon;
-            string ampm;
-            cout << "Enter deadline time (e.g., 8:12 PM): ";
-            cin >> h >> colon >> m >> ampm;
-
-            if (ampm == "PM" && h != 12)
-                h += 12;
-            if (ampm == "AM" && h == 12)
-                h = 0;
-            deadline = h * 60 + m;
         }
 
         Coord source = {src_lat, src_lon};
@@ -115,12 +100,6 @@ int main()
         case 4:
             route = router.findCheapestRouteWithSchedule(start_node, dest_node, start_time);
             break;
-        case 5:
-            route = router.findFastestRouteWithSchedule(start_node, dest_node, start_time);
-            break;
-        case 6:
-            route = router.findCheapestRouteWithDeadline(start_node, dest_node, start_time, deadline);
-            break;
         }
 
         vector<RouteSegment> full_route;
@@ -137,8 +116,7 @@ int main()
         string description = KMLGenerator::generateTextDescription(
             full_route, problem, source, dest, start_time, deadline);
 
-        cout << "\n"
-             << description << endl;
+        cout << "\n" << description << endl;
 
         ofstream txt(txt_file);
         txt << description;
